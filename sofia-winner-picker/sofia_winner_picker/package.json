@@ -1,0 +1,9 @@
+{
+  "name": "sofia-winner-picker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pink-themed spin wheel winner picker static site",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
