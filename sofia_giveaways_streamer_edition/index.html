@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOFIA GIVEAWAYS — Streamer Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg fx-a"></div>
+  <div class="bg fx-b"></div>
+  <div class="bg fx-c"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand">
+        <img src="assets/sofia-logo.svg" alt="Sofia logo" class="brand-logo" />
+        <div>
+          <div class="eyebrow">Streamer Edition • Giveaway Wheel</div>
+          <h1>SOFIA GIVEAWAYS</h1>
+          <p>Ultra 3D casino-style wheel with fullscreen winner reveal, Top 3 podium, custom kids-style music, and live-stream overlay support.</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="musicBtn" class="glass-btn">🎶 Music: Off</button>
+        <button id="soundBtn" class="glass-btn alt">🔊 Sound: On</button>
+        <button id="streamerBtn" class="glass-btn">🎥 Streamer Mode</button>
+        <button id="overlayBtn" class="glass-btn alt">🔥 Open Overlay</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="panel controls">
+        <div class="panel-title">
+          <h2>Contest Setup</h2>
+          <span class="pill" id="loadedPill">0 loaded</span>
+        </div>
+
+        <label class="label" for="namesInput">Participant names</label>
+        <textarea id="namesInput" placeholder="Paste one name per line&#10;Sofia&#10;Mia&#10;Luna&#10;Ava"></textarea>
+
+        <div class="row two">
+          <div>
+            <label class="label" for="spinSeconds">Spin seconds</label>
+            <input id="spinSeconds" class="text-input" type="number" min="5" max="30" value="12" />
+          </div>
+          <div>
+            <label class="label" for="winnerCount">Winner count</label>
+            <input id="winnerCount" class="text-input" type="number" min="1" max="10" value="3" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card"><span>Remaining</span><strong id="remainingCount">0</strong></div>
+          <div class="stat-card"><span>Selected</span><strong id="selectedCount">0</strong></div>
+        </div>
+
+        <div class="row two">
+          <button id="loadBtn" class="glass-btn action">✨ Load Names</button>
+          <button id="sampleBtn" class="glass-btn alt">💖 Sample</button>
+        </div>
+        <div class="row two">
+          <button id="spinBtn" class="glass-btn action">🎡 Spin</button>
+          <button id="resetBtn" class="glass-btn alt">🧁 Reset</button>
+        </div>
+
+        <div class="helper-card">
+          <strong>Real Sofia logo</strong>
+          <p>This build uses a polished placeholder logo. Replace <code>assets/sofia-logo.svg</code> with your real Sofia logo using the same filename.</p>
+        </div>
+
+        <div class="helper-card">
+          <strong>OBS overlay</strong>
+          <p>Open <code>overlay.html</code> in a browser source in OBS. The winner card updates automatically from the main app.</p>
+        </div>
+      </aside>
+
+      <section class="panel wheel-panel">
+        <div class="wheel-top">
+          <div class="countdown-card">
+            <span>Countdown</span>
+            <strong id="countdownText">Ready</strong>
+          </div>
+          <div class="status-card" id="statusBox">Load names to begin.</div>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="pointer"></div>
+          <div class="wheel-shadow"></div>
+          <div id="wheelWrap" class="wheel-wrap">
+            <canvas id="wheelCanvas" width="900" height="900"></canvas>
+            <div class="wheel-gloss"></div>
+            <div class="center-cap">
+              <img src="assets/sofia-logo.svg" alt="Sofia logo" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel results">
+        <div class="panel-title">
+          <h2>Winners</h2>
+          <span class="pill" id="winnersPill">0 selected</span>
+        </div>
+        <ol id="winnerList" class="winner-list"></ol>
+
+        <div class="podium-wrap">
+          <div class="podium-title">🏆 Top 3 Podium</div>
+          <div class="podium" id="podium">
+            <div class="podium-slot second">
+              <div class="crown">🥈</div>
+              <div class="name" id="podium2">—</div>
+              <div class="block">2</div>
+            </div>
+            <div class="podium-slot first">
+              <div class="crown">🥇</div>
+              <div class="name" id="podium1">—</div>
+              <div class="block">1</div>
+            </div>
+            <div class="podium-slot third">
+              <div class="crown">🥉</div>
+              <div class="name" id="podium3">—</div>
+              <div class="block">3</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="streamerReveal" class="streamer-reveal hidden">
+    <div class="reveal-bg"></div>
+    <div class="reveal-card">
+      <img src="assets/sofia-logo.svg" alt="Sofia logo" class="reveal-logo" />
+      <div class="reveal-sub">SOFIA GIVEAWAYS WINNER</div>
+      <div class="reveal-name" id="revealName">Winner Name</div>
+      <div class="reveal-rank" id="revealRank">Winner #1</div>
+      <div class="reveal-actions">
+        <button id="closeRevealBtn" class="glass-btn action">Close Reveal</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="74" y1="66" x2="428" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF83CC"/>
+      <stop offset="0.52" stop-color="#8CDBFF"/>
+      <stop offset="1" stop-color="#7187FF"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="136" y1="132" x2="382" y2="365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF6D0"/>
+      <stop offset="0.48" stop-color="#FFD3ED"/>
+      <stop offset="1" stop-color="#A6E7FF"/>
+    </linearGradient>
+    <filter id="shadow" x="38" y="25" width="436" height="454" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#4E2E96" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="256" r="196" fill="url(#bg)"/>
+    <circle cx="256" cy="256" r="184" stroke="white" stroke-opacity="0.5" stroke-width="8"/>
+    <path d="M162 120L192 158L226 138L256 100L286 138L320 158L350 120L340 182H172L162 120Z" fill="#FFF2A7"/>
+    <path d="M174 132L193 156L225 139L256 108L287 139L319 156L338 132L332 171H180L174 132Z" fill="white" fill-opacity="0.55"/>
+    <path d="M256 360C194 310 144 267 144 209C144 167 176 138 214 138C237 138 250 149 256 158C262 149 275 138 298 138C336 138 368 167 368 209C368 267 318 310 256 360Z" fill="url(#heart)"/>
+    <path d="M256 344C201 297 160 260 160 210C160 176 184 154 214 154C236 154 248 166 256 177C264 166 276 154 298 154C328 154 352 176 352 210C352 260 311 297 256 344Z" stroke="white" stroke-opacity="0.7" stroke-width="8"/>
+    <circle cx="212" cy="222" r="12" fill="white" fill-opacity="0.95"/>
+    <circle cx="300" cy="222" r="12" fill="white" fill-opacity="0.95"/>
+    <path d="M210 274C225 292 287 292 302 274" stroke="white" stroke-width="10" stroke-linecap="round"/>
+    <text x="256" y="426" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="white">SOFIA</text>
+    <text x="256" y="462" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="600" fill="white" fill-opacity="0.92">GIVEAWAYS</text>
+  </g>
+</svg>

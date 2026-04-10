@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOFIA GIVEAWAYS Overlay</title>
+  <style>
+    html,body{margin:0;background:transparent;overflow:hidden;font-family:Arial,sans-serif}
+    .overlay-wrap{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:28px;pointer-events:none}
+    .winner-card{
+      min-width:520px; max-width:80vw; border-radius:28px; padding:18px 24px; color:#fff;
+      background:linear-gradient(135deg, rgba(255,94,178,.92), rgba(92,202,255,.92));
+      border:2px solid rgba(255,255,255,.55);
+      box-shadow:0 20px 60px rgba(19,27,94,.32);
+      backdrop-filter: blur(10px);
+      display:flex; gap:18px; align-items:center;
+      opacity:0; transform:translateY(30px) scale(.94);
+      transition:.35s ease;
+    }
+    .winner-card.show{opacity:1; transform:translateY(0) scale(1)}
+    .logo{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+    .logo img{width:86%;height:86%}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.86}
+    .name{font-size:42px;font-weight:900;line-height:1.05;text-shadow:0 6px 18px rgba(31,23,92,.32)}
+    .meta{margin-top:4px;font-size:18px;opacity:.94}
+  </style>
+</head>
+<body>
+  <div class="overlay-wrap">
+    <div class="winner-card" id="winnerCard">
+      <div class="logo"><img src="assets/sofia-logo.svg" alt="Sofia logo"></div>
+      <div>
+        <div class="eyebrow">SOFIA GIVEAWAYS • LIVE WINNER</div>
+        <div class="name" id="winnerName">Waiting...</div>
+        <div class="meta" id="winnerMeta">Spin the wheel in the main app</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const card = document.getElementById('winnerCard');
+    const nameEl = document.getElementById('winnerName');
+    const metaEl = document.getElementById('winnerMeta');
+    function render() {
+      const payload = JSON.parse(localStorage.getItem('sofiaGiveawaysOverlay') || '{}');
+      if (payload && payload.name) {
+        nameEl.textContent = payload.name;
+        metaEl.textContent = payload.meta || 'Winner selected';
+        card.classList.add('show');
+      } else {
+        nameEl.textContent = 'Waiting...';
+        metaEl.textContent = 'Spin the wheel in the main app';
+        card.classList.remove('show');
+      }
+    }
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>
